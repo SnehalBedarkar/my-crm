@@ -21,6 +21,18 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Role and permission management
+
+Protected API endpoints use Laravel Sanctum bearer tokens and tenant-scoped permissions:
+
+| Method | Endpoint | Required permission |
+| --- | --- | --- |
+| `GET` | `/api/v1/permissions` | `roles.assign_permissions` |
+| `PUT` | `/api/v1/roles/{role}/permissions` | `roles.assign_permissions` |
+| `PUT` | `/api/v1/users/{user}/roles` | `users.assign_roles` |
+
+Replace a role's permission assignments with `{"permission_ids":[1,2]}` or a user's role assignments with `{"role_ids":[1,2]}`. Sending an empty array clears the assignments. Role assignment is limited to active roles in the target user's tenant; users cannot change their own roles. System roles cannot have their permissions changed through the API.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
